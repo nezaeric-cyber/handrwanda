@@ -127,6 +127,13 @@
     if (Math.abs(dx) > 50) show(dx < 0 ? at + 1 : at - 1);
   });
 
+  // before / after: the handle shows more of the real or the retouched photo
+  document.querySelectorAll(".ba").forEach(function (fig) {
+    var r = fig.querySelector("input");
+    function upd() { fig.style.setProperty("--x", r.value + "%"); }
+    r.addEventListener("input", upd); upd();
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
   setLang(lang);
 })();
