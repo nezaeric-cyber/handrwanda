@@ -371,3 +371,10 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 @keyframes bagSway{0%,100%{rotate:0deg}25%{rotate:1.5deg}75%{rotate:-1.5deg}}
 @media (max-width:520px){.show-grid{grid-template-columns:1fr 1fr;gap:.7rem}.show-item figcaption{font-size:.82rem}}
 @media (prefers-reduced-motion:reduce){.show-item{opacity:1;transform:none}.show-item.in,.show-item img{animation:none}}
+
+/* ---------- QR code (contact) ---------- */
+.qr-box{display:flex;gap:1.2rem;align-items:center;margin-top:1.4rem;padding:1rem;border-radius:var(--r);border:3px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,var(--silver) border-box;box-shadow:0 4px 18px rgba(15,61,36,.08)}
+.qr-box img{width:140px;height:auto;border-radius:10px;flex:none}
+.qr-box p{margin:.3rem 0 .7rem;color:var(--soft);font-size:.92rem}
+@media (max-width:480px){.qr-box{flex-direction:column;text-align:center}.qr-box img{width:180px}}
