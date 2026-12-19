@@ -406,3 +406,14 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .involved .cards{margin:1.4rem 0}
 @media (max-width:560px){.cards.four{grid-template-columns:1fr}}
 #involved{scroll-margin-top:64px}
+
+/* thousand hills header */
+.top{background:
+  radial-gradient(circle at 78% 30%,rgba(255,214,90,.55) 0,rgba(255,204,0,0) 70px),
+  url("photos/hills.svg") left bottom/auto 100% repeat-x,
+  linear-gradient(180deg,rgba(15,61,36,.78),rgba(60,140,95,.55))}
+.top .brand b,.top .brand small,.top nav a{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:
+  url("photos/hills.svg") left bottom/auto 100% repeat-x,linear-gradient(180deg,#0f3d24,#2f7a4d)}}
+@media (min-width:901px) and (max-width:1200px){.top{gap:.6rem}nav{gap:.55rem;flex-wrap:nowrap}nav a{font-size:.82rem;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1020px){.login-btn .txt{display:none}nav{gap:.45rem}nav a{font-size:.78rem}}
