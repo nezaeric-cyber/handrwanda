@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iduka – Hand Rwanda · Ecobag Family</title>
+  <meta name="description" content="Order handmade eco bags from recycled milk cartons – Hand Rwanda, Kigali.">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body class="sub">
+
+<header class="top">
+  <a href="index.html" class="brand">
+    <span class="logo" aria-hidden="true">♻</span>
+    <span><b>Hand Rwanda</b><small data-rw="Iduka" data-en="Shop">Iduka</small></span>
+  </a>
+  <nav id="menu">
+    <a href="index.html" data-rw="Ahabanza" data-en="Home">Ahabanza</a>
+    <a href="shop.html" class="on" data-rw="Iduka" data-en="Shop">Iduka</a>
+  </nav>
+  <div class="top-right">
+    <a href="members.html" class="login-btn" aria-label="Injira / Log in"><span aria-hidden="true">👤</span><span class="txt" data-rw="Injira" data-en="Log in">Injira</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="rw" class="on">RW</button><button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="zigzag thin" aria-hidden="true"></div>
+
+<main class="wrap shop">
+  <h1 class="page-title" data-rw="Iduka ryacu" data-en="Our shop">Iduka ryacu</h1>
+  <p class="lead" data-rw="Hitamo ibikapu n’umubare wabyo, wohereze itumiza. Tuzaguhamagara tukubwire igiciro n’uko bizakugeraho."
+     data-en="Choose the bags and how many, then send your order. We will call you with the price and delivery.">Hitamo ibikapu n’umubare wabyo, wohereze itumiza. Tuzaguhamagara tukubwire igiciro n’uko bizakugeraho.</p>
+
+  <div class="shop-grid">
+    <div id="products" class="cards three"></div>
+
+    <aside class="card cart" id="cart">
+      <h2 data-rw="Agaseke kawe" data-en="Your basket">Agaseke kawe</h2>
+      <ul id="cart-list" class="cart-list"></ul>
+      <p id="cart-empty" class="muted" data-rw="Nta kintu kirimo. Kanda “+” ku gikapu." data-en="Nothing yet. Press “+” on a bag.">Nta kintu kirimo. Kanda “+” ku gikapu.</p>
+
+      <form id="order" hidden>
+        <label><span data-rw="Amazina yawe" data-en="Your name">Amazina yawe</span><input name="name" maxlength="100" required autocomplete="name"></label>
+        <label><span data-rw="Telefone" data-en="Phone">Telefone</span><input name="phone" type="tel" maxlength="20" required autocomplete="tel" data-ph-rw="07X XXX XXXX" data-ph-en="07X XXX XXXX" placeholder="07X XXX XXXX"></label>
+        <label><span data-rw="Aho uri (aho tuzakugereza)" data-en="Where you are (for delivery)">Aho uri (aho tuzakugereza)</span><input name="place" maxlength="200" data-ph-rw="Urugero: Kicukiro, Gikondo" data-ph-en="For example: Kicukiro, Gikondo" placeholder="Urugero: Kicukiro, Gikondo"></label>
+        <label><span data-rw="Icyo wongeraho (si ngombwa)" data-en="Anything to add (optional)">Icyo wongeraho (si ngombwa)</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        <button class="btn sky full" type="submit" data-rw="Ohereza itumiza" data-en="Send the order">Ohereza itumiza</button>
+        <p class="muted small" data-rw="Itumiza rizafunguka no muri WhatsApp; ni wowe urohereza. Nta mafaranga yishyurwa hano."
+           data-en="The order also opens in WhatsApp; you press send. No money is paid here.">Itumiza rizafunguka no muri WhatsApp; ni wowe urohereza. Nta mafaranga yishyurwa hano.</p>
+      </form>
+      <p id="order-msg" class="msg" hidden></p>
+    </aside>
+  </div>
+</main>
+
+<div class="zigzag thin" aria-hidden="true"></div>
+<footer>
+  <p>© <span id="year"></span> Hand Rwanda · Ecobag Family · Gikondo-Kicukiro, KK 563 St, Kigali · <a href="tel:+250791209808">+250 791 209 808</a></p>
+</footer>
+<a class="wa-float" href="https://wa.me/250791209808" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=4"></script>
+<script src="common.js?v=4"></script>
+<script src="shop.js?v=4"></script>
+</body>
+</html>

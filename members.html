@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Abanyamuryango – Hand Rwanda</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body class="sub">
+
+<header class="top">
+  <a href="index.html" class="brand">
+    <span class="logo" aria-hidden="true">♻</span>
+    <span><b>Hand Rwanda</b><small data-rw="Abanyamuryango" data-en="Members">Abanyamuryango</small></span>
+  </a>
+  <nav id="menu">
+    <a href="index.html" data-rw="Ahabanza" data-en="Home">Ahabanza</a>
+    <a href="shop.html" data-rw="Iduka" data-en="Shop">Iduka</a>
+  </nav>
+  <div class="top-right">
+    <a href="members.html" class="login-btn on" aria-label="Injira / Log in"><span aria-hidden="true">👤</span><span class="txt" data-rw="Injira" data-en="Log in">Injira</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="rw" class="on">RW</button><button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<div class="zigzag thin" aria-hidden="true"></div>
+
+<main class="wrap members">
+
+  <!-- not connected to Supabase yet -->
+  <section data-view="setup" hidden class="card narrow">
+    <h1 class="page-title" data-rw="Ahantu h’abanyamuryango" data-en="Members area">Ahantu h’abanyamuryango</h1>
+    <p data-rw="Iyi paji ntiraahuzwa na Supabase. Kurikiza intambwe ziri muri SETUP.md, hanyuma wandike aderesi n’urufunguzo muri config.js."
+       data-en="This page is not connected to Supabase yet. Follow the steps in SETUP.md, then write the address and key in config.js.">Iyi paji ntiraahuzwa na Supabase. Kurikiza intambwe ziri muri SETUP.md, hanyuma wandike aderesi n’urufunguzo muri config.js.</p>
+  </section>
+
+  <!-- log in / register / forgot password -->
+  <section data-view="auth" hidden class="narrow">
+    <h1 class="page-title" data-rw="Ahantu h’abanyamuryango" data-en="Members area">Ahantu h’abanyamuryango</h1>
+    <p class="lead" data-rw="Ku banyamuryango n’abakozi ba Hand Rwanda gusa. Umuyobozi yemeza buri konti nshya."
+       data-en="For Hand Rwanda members and staff only. The manager approves every new account.">Ku banyamuryango n’abakozi ba Hand Rwanda gusa. Umuyobozi yemeza buri konti nshya.</p>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="on" data-auth="login" data-rw="Injira" data-en="Log in">Injira</button>
+        <button data-auth="register" data-rw="Iyandikishe" data-en="Register">Iyandikishe</button>
+      </div>
+
+      <form id="login" data-pane="login">
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-rw="Ijambobanga" data-en="Password">Ijambobanga</span><input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn sky full" data-rw="Injira" data-en="Log in">Injira</button>
+        <button type="button" class="link" id="forgot" data-rw="Wibagiwe ijambobanga?" data-en="Forgot your password?">Wibagiwe ijambobanga?</button>
+      </form>
+
+      <form id="register" data-pane="register" hidden>
+        <label><span data-rw="Amazina yawe yose" data-en="Your full name">Amazina yawe yose</span><input name="full_name" maxlength="100" required autocomplete="name"></label>
+        <label><span data-rw="Telefone" data-en="Phone">Telefone</span><input name="phone" type="tel" maxlength="20" required autocomplete="tel"></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-rw="Ijambobanga (nibura inyuguti 8)" data-en="Password (at least 8 characters)">Ijambobanga (nibura inyuguti 8)</span><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label><span data-rw="Ongera wandike ijambobanga" data-en="Write the password again">Ongera wandike ijambobanga</span><input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn sky full" data-rw="Fungura konti" data-en="Create account">Fungura konti</button>
+      </form>
+
+      <form id="newpass" data-pane="newpass" hidden>
+        <p data-rw="Andika ijambobanga rishya." data-en="Write your new password.">Andika ijambobanga rishya.</p>
+        <label><span data-rw="Ijambobanga rishya" data-en="New password">Ijambobanga rishya</span><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn sky full" data-rw="Bika" data-en="Save">Bika</button>
+      </form>
+      <p id="auth-msg" class="msg" hidden></p>
+    </div>
+  </section>
+
+  <!-- account waits for the manager -->
+  <section data-view="waiting" hidden class="card narrow center-text">
+    <h1 class="page-title" data-rw="Murakaza neza!" data-en="Welcome!">Murakaza neza!</h1>
+    <p data-rw="Konti yawe yafunguwe. Itegereje kwemezwa n’umuyobozi wa Hand Rwanda. Uzongera winjire nyuma yo kwemezwa."
+       data-en="Your account is open. It is waiting for the Hand Rwanda manager’s approval. Log in again once approved.">Konti yawe yafunguwe. Itegereje kwemezwa n’umuyobozi wa Hand Rwanda. Uzongera winjire nyuma yo kwemezwa.</p>
+    <button class="btn ghost-dark logout" data-rw="Sohoka" data-en="Log out">Sohoka</button>
+  </section>
+
+  <!-- the members area -->
+  <section data-view="app" hidden>
+    <div class="hello">
+      <div><span data-rw="Muraho," data-en="Hello,">Muraho,</span> <b id="me-name"></b> <span id="me-role" class="badge"></span></div>
+      <button class="btn small logout" data-rw="Sohoka" data-en="Log out">Sohoka</button>
+    </div>
+    <div class="tabs big" role="tablist">
+      <button class="on" data-tab="profile" data-rw="Umwirondoro" data-en="Profile">Umwirondoro</button>
+      <button data-tab="marketing" data-rw="Kwamamaza" data-en="Marketing">Kwamamaza</button>
+      <button data-tab="orders" data-rw="Ibyatumijwe" data-en="Orders">Ibyatumijwe</button>
+      <button data-tab="stock" data-rw="Ububiko" data-en="Stock">Ububiko</button>
+      <button data-tab="people" data-rw="Abanyamuryango" data-en="Members">Abanyamuryango</button>
+    </div>
+
+    <!-- PROFILE -->
+    <div data-pane-tab="profile" class="card narrow">
+      <h2 data-rw="Umwirondoro wanjye" data-en="My profile">Umwirondoro wanjye</h2>
+      <form id="profile">
+        <label><span data-rw="Amazina yose" data-en="Full name">Amazina yose</span><input name="full_name" maxlength="100" required></label>
+        <label><span data-rw="Telefone" data-en="Phone">Telefone</span><input name="phone" type="tel" maxlength="20"></label>
+        <label><span data-rw="Akazi ukora muri koperative" data-en="Your work in the cooperative">Akazi ukora muri koperative</span><input name="job" maxlength="100" data-ph-rw="Urugero: kudoda, gukusanya udupaki" data-ph-en="For example: sewing, collecting cartons"></label>
+        <label><span>Email</span><input name="email" disabled></label>
+        <button class="btn sky" data-rw="Bika impinduka" data-en="Save changes">Bika impinduka</button>
+      </form>
+      <p id="profile-msg" class="msg" hidden></p>
+    </div>
+
+    <!-- MARKETING -->
+    <div data-pane-tab="marketing" hidden>
+      <h2 data-rw="Ibikoresho byo kwamamaza" data-en="Marketing kit">Ibikoresho byo kwamamaza</h2>
+      <div class="cards three">
+        <div class="card kit">
+          <img src="photos/logo.png" alt="Hand Rwanda logo">
+          <b data-rw="Ikirango (logo)" data-en="Logo">Ikirango (logo)</b>
+          <a class="btn small" href="photos/logo.png" download="hand-rwanda-logo.png" data-rw="Kuramo" data-en="Download">Kuramo</a>
+        </div>
+        <div class="card kit">
+          <img src="marketing/handrwanda_profile_1080.png" alt="Hand Rwanda profile picture">
+          <b data-rw="Ifoto ya profile (social media)" data-en="Profile picture (social media)">Ifoto ya profile (social media)</b>
+          <a class="btn small" href="marketing/handrwanda_profile_1080.png" download data-rw="Kuramo" data-en="Download">Kuramo</a>
+        </div>
+        <div class="card kit">
+          <img src="photos/bags-full.jpg" alt="">
+          <b data-rw="Ifoto y’ibikapu bya feza" data-en="Silver bags picture">Ifoto y’ibikapu bya feza</b>
+          <a class="btn small" href="photos/bags-full.jpg" download="hand-rwanda-bags.jpg" data-rw="Kuramo" data-en="Download">Kuramo</a>
+        </div>
+      </div>
+
+      <h3 class="sub-title" data-rw="Amashusho yo gusangiza" data-en="Videos to share">Amashusho yo gusangiza</h3>
+      <ul class="copy-list" id="videos-list"></ul>
+
+      <h3 class="sub-title" data-rw="Inyandiko ziteguye (kanda “Koporora”)" data-en="Ready texts (press “Copy”)">Inyandiko ziteguye (kanda “Koporora”)</h3>
+      <div id="texts" class="texts"></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div data-pane-tab="orders" hidden>
+      <div class="bar">
+        <h2 data-rw="Ibyatumijwe ku iduka" data-en="Orders from the shop">Ibyatumijwe ku iduka</h2>
+        <select id="order-filter" aria-label="Filter"></select>
+      </div>
+      <div id="orders-list" class="list"></div>
+    </div>
+
+    <!-- STOCK -->
+    <div data-pane-tab="stock" hidden>
+      <h2 data-rw="Igitabo cy’ububiko n’ibyagurishijwe" data-en="Stock and sales book">Igitabo cy’ububiko n’ibyagurishijwe</h2>
+      <div class="cards four" id="stock-totals"></div>
+      <form id="stock-form" class="card stock-form">
+        <label><span data-rw="Itariki" data-en="Date">Itariki</span><input name="day" type="date" required></label>
+        <label><span data-rw="Icyakozwe" data-en="What happened">Icyakozwe</span><select name="kind" required></select></label>
+        <label><span data-rw="Ikintu" data-en="Item">Ikintu</span><select name="item" required></select></label>
+        <label><span data-rw="Umubare" data-en="Quantity">Umubare</span><input name="qty" type="number" min="1" max="999999" required></label>
+        <label class="amount"><span data-rw="Amafaranga yinjiye (RWF)" data-en="Money received (RWF)">Amafaranga yinjiye (RWF)</span><input name="amount" type="number" min="0"></label>
+        <label class="wide"><span data-rw="Icyitonderwa" data-en="Note">Icyitonderwa</span><input name="note" maxlength="300"></label>
+        <button class="btn sky" data-rw="Andika" data-en="Record">Andika</button>
+      </form>
+      <p id="stock-msg" class="msg" hidden></p>
+      <div id="stock-list" class="list"></div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div data-pane-tab="people" hidden>
+      <h2 data-rw="Abanyamuryango" data-en="Members">Abanyamuryango</h2>
+      <div id="people-list" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<div class="zigzag thin" aria-hidden="true"></div>
+<footer><p>© <span id="year"></span> Hand Rwanda · Ecobag Family</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=4"></script>
+<script src="common.js?v=4"></script>
+<script src="members.js?v=4"></script>
+</body>
+</html>
