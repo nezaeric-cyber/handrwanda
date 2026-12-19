@@ -417,3 +417,17 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
   url("photos/hills.svg") left bottom/auto 100% repeat-x,linear-gradient(180deg,#0f3d24,#2f7a4d)}}
 @media (min-width:901px) and (max-width:1200px){.top{gap:.6rem}nav{gap:.55rem;flex-wrap:nowrap}nav a{font-size:.82rem;white-space:nowrap}}
 @media (min-width:901px) and (max-width:1020px){.login-btn .txt{display:none}nav{gap:.45rem}nav a{font-size:.78rem}}
+
+/* readable header words over the hills */
+.top{background:
+  linear-gradient(180deg,rgba(8,36,20,.55),rgba(8,36,20,.35)),
+  radial-gradient(circle at 78% 30%,rgba(255,214,90,.45) 0,rgba(255,204,0,0) 70px),
+  url("photos/hills.svg") left bottom/auto 100% repeat-x,
+  linear-gradient(180deg,rgba(15,61,36,.85),rgba(40,110,70,.7))}
+.top .brand b{color:#fff}
+.top .brand small{color:#d9fbe6}
+.top nav a{color:#fff;font-weight:600}
+.top nav a:hover,.top nav a.on{color:var(--yellow)}
+.top .brand b,.top .brand small,.top nav a,.top .login-btn{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
+.top nav a.nav-btn{color:var(--green-dark);text-shadow:none}
+@media (max-width:900px){.top nav{background:rgba(10,40,24,.95)}}
