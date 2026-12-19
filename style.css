@@ -388,3 +388,4 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .size-pick button[aria-pressed="true"]{border-color:var(--green);background:var(--sky)}
 .cart-list li small{display:block;color:var(--soft)}
 .cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin:0 0 1rem;color:var(--green-dark)}
+.shop-qr{max-width:560px;margin:2.5rem auto 0}
