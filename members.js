@@ -212,7 +212,8 @@
           el("div", { class: "bar" }, [el("b", { text: o.customer_name }), el("span", { class: "muted", text: H.date(o.created_at) })]),
           el("ul", { class: "items" }, items.map(function (i) {
             var n = String(i.name || "").split(" / ");
-            return el("li", { text: (i.qty | 0) + " × " + (H.lang === "rw" ? n[0] : (n[1] || n[0])) });
+            var cost = typeof i.price === "number" ? " – " + (i.price * (i.qty | 0)).toLocaleString("en-US") + " RWF" : "";
+            return el("li", { text: (i.qty | 0) + " × " + (H.lang === "rw" ? n[0] : (n[1] || n[0])) + cost });
           })),
           o.place ? el("p", { text: "📍 " + o.place }) : null,
           o.note ? el("p", { class: "note", text: o.note }) : null,

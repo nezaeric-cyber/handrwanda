@@ -2,28 +2,45 @@
 (function () {
   var H = window.HR, el = H.el;
 
-  // price: null = "Ask the price" (prices are not decided yet)
+  // 3 sizes for every bag: Gito / Hagati / Kinini (Small / Medium / Large), prices in RWF
+  var SILVER = [1000, 1500, 2500], WOVEN = [5000, 10000, 15000];
+  var SIZES = [{ rw: "Gito", en: "Small" }, { rw: "Hagati", en: "Medium" }, { rw: "Kinini", en: "Large" }];
+  var CARTON = { rwText: "Gikozwe mu dupaki tw’amata twakoreshejwe, uruhande rwa feza inyuma.", enText: "Made from used milk cartons, silver side out." };
+  var HAND = { rwText: "Kiboshywe n’intoki i Kigali.", enText: "Woven by hand in Kigali." };
+  function bag(n, rw, en, prices, text) {
+    var id = "b" + (n < 10 ? "0" : "") + n;
+    return { id: id, photo: "photos/collection/bag-" + id.slice(1) + ".jpg", prices: prices, rw: rw, en: en, rwText: text.rwText, enText: text.enText };
+  }
   var PRODUCTS = [
-    { id: "grocery", photo: "photos/collection/bag-07.jpg", price: null,
-      rw: "Igikapu cyo guhahiramo", en: "Grocery bag",
-      rwText: "Kiboshye mu dupaki tw’amata twakoreshejwe.", enText: "Woven from used milk cartons." },
-    { id: "silver", photo: "photos/collection/bag-03.jpg", price: null,
-      rw: "Igikapu cya feza gifite igitenge", en: "Silver bag with kitenge edges",
-      rwText: "Uruhande rwa feza inyuma, impande z’igitenge.", enText: "Silver side out, kitenge edges." },
-    { id: "kitenge", photo: "photos/collection/bag-13.jpg", price: null,
-      rw: "Igikapu gifite aho bafata h’igitenge", en: "Bag with kitenge handles",
-      rwText: "Aho bafata n’inkombe bidozwe mu gitenge.", enText: "Handles and edges sewn from kitenge." }
+    bag(7, "Igikapu cyo guhahiramo kiboshye", "Woven grocery bag", WOVEN, HAND),
+    bag(3, "Igikapu cya feza gifite igitenge cy’icyatsi n’umutuku", "Silver bag with green and red kitenge", SILVER, CARTON),
+    bag(13, "Igikapu kirekire gifite igitenge", "Tall bag with kitenge edges", SILVER, CARTON),
+    bag(1, "Ibikapu bya feza bifite impande z’ubururu", "Silver bags with blue kitenge edges", SILVER, CARTON),
+    bag(2, "Igikapu kinini cya feza gifite impande z’iroza", "Large silver bag with pink kitenge edges", SILVER, CARTON),
+    bag(4, "Ibikapu bya feza bifite igitenge", "Silver bags with kitenge edges", SILVER, CARTON),
+    bag(5, "Igikapu kinini cya feza", "Large silver tote", SILVER, CARTON),
+    bag(10, "Igikapu kigaragaza udupaki tw’amata", "Bag showing the milk cartons", SILVER, CARTON),
+    bag(6, "Agakapu gatukura kaboshywe n’intoki", "Red hand-woven handbag", WOVEN, HAND),
+    bag(8, "Agakapu ko ku rutugu kaboshywe mu gitenge", "Woven kitenge shoulder bag", WOVEN, HAND),
+    bag(9, "Igikapu cy’igitenge n’agasakoshi kacyo", "Kitenge tote with a matching pouch", WOVEN, { rwText: "Kidozwe mu gitenge, gifite agasakoshi gasa na cyo.", enText: "Sewn from kitenge, with a matching pouch." }),
+    bag(11, "Igikapu kiboshye gifite imikondo y’umugozi", "Woven bag with rope handles", WOVEN, HAND),
+    bag(12, "Agakapu k’intoki k’impapuro z’ibinyamakuru", "Woven newspaper clutch", WOVEN, { rwText: "Kiboshywe n’intoki mu mpapuro z’ibinyamakuru.", enText: "Hand-woven from newspaper and magazine paper." })
   ];
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem("hr-cart") || "{}") || {}; } catch (e) { cart = {}; }
 
+  var chosen = {};   // bag id -> size index shown on its card
+  function money(n) { return n.toLocaleString("en-US") + " RWF"; }
+  function find(id) { return PRODUCTS.filter(function (x) { return x.id === id; })[0]; }
+  function parts(key) { var k = key.split(":"); return { p: find(k[0]), s: +k[1] }; }
+  Object.keys(cart).forEach(function (k) { var x = parts(k); if (!x.p || !(x.s >= 0 && x.s < 3)) delete cart[k]; });
+
   function save() { try { localStorage.setItem("hr-cart", JSON.stringify(cart)); } catch (e) {} }
   function name(p) { return H.lang === "rw" ? p.rw : p.en; }
-  function priceText(p) { return p.price ? p.price.toLocaleString() + " RWF" : H.t("Baza igiciro", "Ask the price"); }
 
-  function setQty(id, n) {
+  function setQty(key, n) {
     n = Math.max(0, Math.min(99, n | 0));
-    if (n) cart[id] = n; else delete cart[id];
+    if (n) cart[key] = n; else delete cart[key];
     save(); render();
   }
 
@@ -31,32 +48,45 @@
     var grid = document.getElementById("products");
     grid.textContent = "";
     PRODUCTS.forEach(function (p) {
-      var q = cart[p.id] || 0;
+      var si = chosen[p.id] || 0, key = p.id + ":" + si, q = cart[key] || 0;
       grid.appendChild(el("article", { class: "card product" }, [
         el("img", { src: p.photo, alt: name(p) }),
         el("h3", { text: name(p) }),
         el("p", { text: H.lang === "rw" ? p.rwText : p.enText }),
+        el("div", { class: "size-pick", role: "group", "aria-label": H.t("Ingano", "Size") }, SIZES.map(function (z, i) {
+          return el("button", { type: "button", "aria-pressed": String(i === si), onclick: function () { chosen[p.id] = i; render(); } }, [
+            el("b", { text: H.lang === "rw" ? z.rw : z.en }), el("span", { text: money(p.prices[i]) })
+          ]);
+        })),
         el("div", { class: "row" }, [
-          el("span", { class: "price", text: priceText(p) }),
+          el("span", { class: "price", text: money(p.prices[si]) }),
           el("div", { class: "qty" }, [
-            el("button", { type: "button", "aria-label": H.t("Gabanya", "Less"), text: "−", onclick: function () { setQty(p.id, q - 1); } }),
+            el("button", { type: "button", "aria-label": H.t("Gabanya", "Less"), text: "−", onclick: function () { setQty(key, q - 1); } }),
             el("output", { text: String(q) }),
-            el("button", { type: "button", "aria-label": H.t("Ongeraho", "More"), text: "+", onclick: function () { setQty(p.id, q + 1); } })
+            el("button", { type: "button", "aria-label": H.t("Ongeraho", "More"), text: "+", onclick: function () { setQty(key, q + 1); } })
           ])
         ])
       ]));
     });
 
-    var list = document.getElementById("cart-list"), ids = Object.keys(cart);
+    var list = document.getElementById("cart-list"), total = 0;
     list.textContent = "";
-    ids.forEach(function (id) {
-      var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
-      if (!p) { delete cart[id]; return; }
+    Object.keys(cart).forEach(function (key) {
+      var x = parts(key), sum = x.p.prices[x.s] * cart[key];
+      total += sum;
       list.appendChild(el("li", null, [
-        el("span", { text: cart[id] + " × " + name(p) }),
-        el("button", { type: "button", class: "link", text: H.t("Kuramo", "Remove"), onclick: function () { setQty(id, 0); } })
+        el("span", null, [
+          el("span", { text: cart[key] + " × " + name(x.p) }),
+          el("small", { text: (H.lang === "rw" ? SIZES[x.s].rw : SIZES[x.s].en) + " · " + money(sum) })
+        ]),
+        el("button", { type: "button", class: "link", text: H.t("Kuramo", "Remove"), onclick: function () { setQty(key, 0); } })
       ]));
     });
+    var tot = document.getElementById("cart-total");
+    tot.textContent = "";
+    tot.appendChild(el("span", { text: H.t("Igiteranyo", "Total") }));
+    tot.appendChild(el("span", { text: money(total) }));
+    tot.hidden = !total;
     var has = Object.keys(cart).length > 0;
     document.getElementById("cart-empty").hidden = has;
     document.getElementById("order").hidden = !has;
@@ -65,9 +95,12 @@
   document.getElementById("order").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = ev.target, btn = f.querySelector("button[type=submit]");
-    var items = Object.keys(cart).map(function (id) {
-      var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
-      return { id: id, name: p.rw + " / " + p.en, qty: cart[id] };
+    var total = 0;
+    var items = Object.keys(cart).map(function (key) {
+      var x = parts(key), z = SIZES[x.s], price = x.p.prices[x.s];
+      total += price * cart[key];
+      return { id: x.p.id, size: z.en, price: price, qty: cart[key],
+               name: x.p.rw + " (" + z.rw + ") / " + x.p.en + " (" + z.en + ")" };
     });
     var order = {
       customer_name: f.name.value.trim().slice(0, 100),
@@ -83,7 +116,8 @@
     }
 
     var text = H.t("Muraho Hand Rwanda! Ndatumiza:", "Hello Hand Rwanda! My order:") + "\n" +
-      items.map(function (i) { return "• " + i.qty + " × " + (H.lang === "rw" ? i.name.split(" / ")[0] : i.name.split(" / ")[1]); }).join("\n") +
+      items.map(function (i) { return "• " + i.qty + " × " + (H.lang === "rw" ? i.name.split(" / ")[0] : i.name.split(" / ")[1]) + " – " + money(i.price * i.qty); }).join("\n") +
+      "\n" + H.t("Igiteranyo", "Total") + ": " + money(total) +
       "\n" + H.t("Izina", "Name") + ": " + order.customer_name +
       "\n" + H.t("Telefone", "Phone") + ": " + order.phone +
       (order.place ? "\n" + H.t("Aho ndi", "Place") + ": " + order.place : "") +

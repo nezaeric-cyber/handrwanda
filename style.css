@@ -378,3 +378,13 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .qr-box img{width:140px;height:auto;border-radius:10px;flex:none}
 .qr-box p{margin:.3rem 0 .7rem;color:var(--soft);font-size:.92rem}
 @media (max-width:480px){.qr-box{flex-direction:column;text-align:center}.qr-box img{width:180px}}
+
+/* ---------- prices and sizes ---------- */
+.sizes{font-size:.85rem;color:var(--green-dark)!important;font-weight:600;flex:none!important;margin:.2rem 0 .8rem}
+.show-price{display:block;text-align:center;margin-top:.35rem;font-weight:700;color:var(--green);font-size:.9rem}
+.size-pick{display:flex;gap:.35rem;flex-wrap:wrap;padding:0 1.2rem .8rem}
+.size-pick button{flex:1;min-width:84px;border:2px solid #bfe9cb;background:#fff;border-radius:12px;padding:.35rem .3rem;cursor:pointer;font:inherit;font-size:.82rem;line-height:1.25;color:var(--green-dark)}
+.size-pick button b{display:block;font-size:.9rem}
+.size-pick button[aria-pressed="true"]{border-color:var(--green);background:var(--sky)}
+.cart-list li small{display:block;color:var(--soft)}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin:0 0 1rem;color:var(--green-dark)}
