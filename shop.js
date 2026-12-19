@@ -4,13 +4,13 @@
 
   // price: null = "Ask the price" (prices are not decided yet)
   var PRODUCTS = [
-    { id: "grocery", photo: "photos/bag-real.jpg", price: null,
+    { id: "grocery", photo: "photos/collection/bag-07.jpg", price: null,
       rw: "Igikapu cyo guhahiramo", en: "Grocery bag",
       rwText: "Kiboshye mu dupaki tw’amata twakoreshejwe.", enText: "Woven from used milk cartons." },
-    { id: "silver", photo: "photos/bag-silver.jpg", price: null,
+    { id: "silver", photo: "photos/collection/bag-03.jpg", price: null,
       rw: "Igikapu cya feza gifite igitenge", en: "Silver bag with kitenge edges",
       rwText: "Uruhande rwa feza inyuma, impande z’igitenge.", enText: "Silver side out, kitenge edges." },
-    { id: "kitenge", photo: "photos/bag-kitenge.jpg", price: null,
+    { id: "kitenge", photo: "photos/collection/bag-13.jpg", price: null,
       rw: "Igikapu gifite aho bafata h’igitenge", en: "Bag with kitenge handles",
       rwText: "Aho bafata n’inkombe bidozwe mu gitenge.", enText: "Handles and edges sewn from kitenge." }
   ];

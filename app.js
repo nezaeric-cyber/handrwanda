@@ -66,11 +66,11 @@
     en: { close: "Close", prev: "Previous photo", next: "Next photo", of: "of" }
   };
   var items = [];
-  document.querySelectorAll(".proj-img, .product img, .gallery img, .manager img").forEach(function (el) {
+  document.querySelectorAll(".proj-img, .product img, .show-item img, .gallery img, .manager img").forEach(function (el) {
     var src = el.dataset.full || el.getAttribute("src");
     if (!src) return;
     var box = el.closest(".card, figure");
-    var capEl = box && box.querySelector("h3, figcaption span, figcaption b");
+    var capEl = box && (box.querySelector("h3, figcaption span, figcaption b") || box.querySelector("figcaption"));
     items.push({ el: el, src: src, cap: capEl });
     el.classList.add("zoomable");
     el.setAttribute("tabindex", "0");
@@ -127,12 +127,11 @@
     if (Math.abs(dx) > 50) show(dx < 0 ? at + 1 : at - 1);
   });
 
-  // before / after: the handle shows more of the real or the retouched photo
-  document.querySelectorAll(".ba").forEach(function (fig) {
-    var r = fig.querySelector("input");
-    function upd() { fig.style.setProperty("--x", r.value + "%"); }
-    r.addEventListener("input", upd); upd();
-  });
+  // all our bags: each card pops in when it comes on screen
+  var showIo = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); showIo.unobserve(e.target); } });
+  }, { threshold: 0.15 }) : null;
+  document.querySelectorAll(".show-item").forEach(function (f) { showIo ? showIo.observe(f) : f.classList.add("in"); });
 
   document.getElementById("year").textContent = new Date().getFullYear();
   setLang(lang);
