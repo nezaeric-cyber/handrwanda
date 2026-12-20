@@ -449,3 +449,8 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .mikaye .app-box{background:linear-gradient(135deg,#eaf2ff,#f3fbf6);border:2px solid #cfe0f7;border-radius:var(--r);padding:2rem}
 .mikaye .steps{background:#fff}
 @media (max-width:700px){.mikaye .app-box{padding:1.3rem}}
+
+/* shop filter chips */
+.shop-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.shop-filter button{border:2px solid var(--green);background:#fff;color:var(--green-dark);border-radius:99px;padding:.4rem .9rem;font-weight:600;cursor:pointer;font:inherit;font-size:.9rem}
+.shop-filter button[aria-pressed="true"]{background:var(--green);color:#fff}

@@ -26,6 +26,24 @@
     bag(11, "Igikapu kiboshye gifite imikondo y’umugozi", "Woven bag with rope handles", WOVEN, HAND),
     bag(12, "Agakapu k’intoki k’impapuro z’ibinyamakuru", "Woven newspaper clutch", WOVEN, { rwText: "Kiboshywe n’intoki mu mpapuro z’ibinyamakuru.", enText: "Hand-woven from newspaper and magazine paper." })
   ];
+
+  // Real photos (white background): "code:kind". sk = silver carton bag, mc = milk-carton print bag (silver prices);
+  // wc = woven carton bag, wk = kitenge bag, wp = woven paper bag (woven prices).
+  var KINDS = {
+    sk: { rw: "Igikapu cya feza", en: "Silver carton bag", prices: SILVER, text: CARTON, group: "silver" },
+    mc: { rw: "Igikapu cy’udupaki tw’amata", en: "Milk carton bag", prices: SILVER, text: { rwText: "Gikozwe mu dupaki tw’amata, amabara yatwo agaragara inyuma.", enText: "Made from milk cartons, with their printed side out." }, group: "silver" },
+    wc: { rw: "Igikapu kiboshye mu dupaki", en: "Woven carton bag", prices: WOVEN, text: HAND, group: "woven" },
+    wk: { rw: "Igikapu cy’igitenge", en: "Kitenge bag", prices: WOVEN, text: { rwText: "Gikozwe mu gitenge n’intoki i Kigali.", enText: "Made with kitenge by hand in Kigali." }, group: "woven" },
+    wp: { rw: "Igikapu cy’impapuro kiboshye", en: "Woven paper bag", prices: WOVEN, text: { rwText: "Kiboshywe n’intoki mu mpapuro z’ibinyamakuru.", enText: "Hand-woven from newspaper and magazine paper." }, group: "woven" }
+  };
+  ["034:sk","036:sk","037:sk","041:sk","042:sk","045:sk","047:sk","050:sk","051:sk","052:sk","054:sk","055:sk","056:sk","058:sk","061:sk","062:sk","064:sk","065:sk","070:sk","071:sk","072:sk","074:sk","075:sk","076:sk","077:sk","092:sk","093:sk","097:sk","100:sk","166:sk","192:sk","204:wk","205:wk","206:wk","207:wp","208:wp","209:wp","210:wp","211:wp","218:mc","220:wk","227:wc","240:wp","243:mc","001:wc","008:wc","027:wc","030:wp","245:wc"].forEach(function (s) {
+    var c = s.split(":")[0], k = KINDS[s.split(":")[1]], no = "Nº " + c.toUpperCase();
+    PRODUCTS.push({ id: "p" + c, photo: "photos/shop/" + c + ".jpg", prices: k.prices, group: k.group,
+      rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
+  });
+  PRODUCTS.forEach(function (p) { if (!p.group) p.group = p.prices === WOVEN ? "woven" : "silver"; });
+  var FILTERS = [{ id: "all", rw: "Byose", en: "All" }, { id: "silver", rw: "Bya feza · 1,000+", en: "Silver · 1,000+" }, { id: "woven", rw: "Biboshye n’igitenge · 5,000+", en: "Woven & kitenge · 5,000+" }];
+  var filter = "all";
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem("hr-cart") || "{}") || {}; } catch (e) { cart = {}; }
 
@@ -47,10 +65,19 @@
   function render() {
     var grid = document.getElementById("products");
     grid.textContent = "";
-    PRODUCTS.forEach(function (p) {
+    var bar = document.getElementById("shop-filter");
+    if (bar) {
+      bar.textContent = "";
+      FILTERS.forEach(function (f) {
+        var n = PRODUCTS.filter(function (p) { return f.id === "all" || p.group === f.id; }).length;
+        bar.appendChild(el("button", { type: "button", "aria-pressed": String(filter === f.id), onclick: function () { filter = f.id; render(); } },
+          [el("span", { text: (H.lang === "rw" ? f.rw : f.en) + " (" + n + ")" })]));
+      });
+    }
+    PRODUCTS.filter(function (p) { return filter === "all" || p.group === filter; }).forEach(function (p) {
       var si = chosen[p.id] || 0, key = p.id + ":" + si, q = cart[key] || 0;
       grid.appendChild(el("article", { class: "card product" }, [
-        el("img", { src: p.photo, alt: name(p) }),
+        el("img", { src: p.photo, alt: name(p), loading: "lazy", width: "600", height: "600" }),
         el("h3", { text: name(p) }),
         el("p", { text: H.lang === "rw" ? p.rwText : p.enText }),
         el("div", { class: "size-pick", role: "group", "aria-label": H.t("Ingano", "Size") }, SIZES.map(function (z, i) {
