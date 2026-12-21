@@ -1,4 +1,4 @@
-// Hand Rwanda – language switch (Kinyarwanda first), menu, orders by WhatsApp.
+// RwandaBag – language switch (Kinyarwanda first), menu, orders by WhatsApp.
 (function () {
   var WHATSAPP = "250791209808";
   var lang = "rw";
@@ -37,8 +37,8 @@
       var item = b.getAttribute("data-item-" + lang);
       var priced = /RWF/.test(item);   // the bag cards already name the size and its price
       openWhatsApp(lang === "rw"
-        ? "Muraho Hand Rwanda! Ndifuza gutumiza: " + item + "." + (priced ? "" : " Igiciro ni angahe?")
-        : "Hello Hand Rwanda! I would like to order: " + item + "." + (priced ? "" : " What is the price?"));
+        ? "Muraho RwandaBag! Ndifuza gutumiza: " + item + "." + (priced ? "" : " Igiciro ni angahe?")
+        : "Hello RwandaBag! I would like to order: " + item + "." + (priced ? "" : " What is the price?"));
     });
   });
 

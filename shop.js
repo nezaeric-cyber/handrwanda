@@ -1,4 +1,4 @@
-// Hand Rwanda shop: choose bags, send the order (saved for the members + opened in WhatsApp).
+// RwandaBag shop: choose bags, send the order (saved for the members + opened in WhatsApp).
 (function () {
   var H = window.HR, el = H.el;
 
@@ -133,7 +133,7 @@
       msg.className = "msg err"; msg.hidden = false; return;
     }
 
-    var text = H.t("Muraho Hand Rwanda! Ndatumiza:", "Hello Hand Rwanda! My order:") + "\n" +
+    var text = H.t("Muraho RwandaBag! Ndatumiza:", "Hello RwandaBag! My order:") + "\n" +
       items.map(function (i) { return "• " + i.qty + " × " + (H.lang === "rw" ? i.name.split(" / ")[0] : i.name.split(" / ")[1]) + " – " + money(i.price * i.qty); }).join("\n") +
       "\n" + H.t("Igiteranyo", "Total") + ": " + money(total) +
       "\n" + H.t("Izina", "Name") + ": " + order.customer_name +

@@ -1,4 +1,4 @@
-// Hand Rwanda – shared by shop.html and members.html: language (Kinyarwanda first), menu, Supabase.
+// RwandaBag – shared by shop.html and members.html: language (Kinyarwanda first), menu, Supabase.
 window.HR = (function () {
   var lang = "rw";
   try { lang = localStorage.getItem("hr-lang") || "rw"; } catch (e) {}

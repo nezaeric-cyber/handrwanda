@@ -1,4 +1,4 @@
-// Hand Rwanda bags: one list for the shop (shop.js) and the homepage "All our bags" (index.html).
+// RwandaBag bags: one list for the shop (shop.js) and the homepage "All our bags" (index.html).
 window.HR_BAGS = (function () {
   // 3 sizes for every bag: Gito / Hagati / Kinini (Small / Medium / Large), prices in RWF
   var SILVER = [1000, 1500, 2500], WOVEN = [5000, 10000, 15000];

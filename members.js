@@ -1,4 +1,4 @@
-// Hand Rwanda members area: accounts (Supabase), profile, marketing kit, orders, stock book, members.
+// RwandaBag members area: accounts (Supabase), profile, marketing kit, orders, stock book, members.
 (function () {
   var H = window.HR, db = H.db, el = H.el, T = H.t;
   var me = null, people = {}, tab = "profile", recovering = false;
@@ -149,7 +149,7 @@
     var shop = new URL("shop.html", location.href).href;
     var vids = [
       ["https://youtu.be/xA1Fn0NKSyA", T("Uko imifuka yacu ikorwa", "How our bags are made")],
-      ["https://youtu.be/LxMl_nxFA3g", T("Filime mbarankuru ya Hand Rwanda Ecobag", "Hand Rwanda Ecobag documentary")],
+      ["https://youtu.be/LxMl_nxFA3g", T("Filime mbarankuru ya RwandaBag Ecobag", "RwandaBag Ecobag documentary")],
       ["https://youtu.be/hyadtHXWSvI", T("Imyanda ihinduka amafaranga", "Waste to money")],
       ["https://www.youtube.com/@handrwanda", T("Umuyoboro wacu wa YouTube", "Our YouTube channel")]
     ];
@@ -164,12 +164,12 @@
       [T("Bio ngufi (Instagram, TikTok, X)", "Short bio (Instagram, TikTok, X)"),
         "♻️ Imifuka ikoze n'intoki mu Rwanda 🇷🇼\nHandmade eco-bags from recycled cartons\nNo waste is Wasted 🌿\n▶️ youtube.com/@handrwanda"],
       [T("Bio ndende (Facebook, YouTube)", "Long bio (Facebook, YouTube)"),
-        "Hand Rwanda Ecobag Cooperative ikora imifuka n'ibikapu bikoze n'intoki, bikozwe mu dukarito tw'amata n'ibindi bisigazwa, kugira ngo turengere ibidukikije kandi duhe akazi urubyiruko.\nHand Rwanda Ecobag Cooperative makes handmade bags from recycled milk cartons and other waste in Rwanda – protecting the environment and creating jobs. No waste is Wasted."],
+        "RwandaBag Ecobag Cooperative ikora imifuka n'ibikapu bikoze n'intoki, bikozwe mu dukarito tw'amata n'ibindi bisigazwa, kugira ngo turengere ibidukikije kandi duhe akazi urubyiruko.\nRwandaBag Ecobag Cooperative makes handmade bags from recycled milk cartons and other waste in Rwanda – protecting the environment and creating jobs. No waste is Wasted."],
       [T("Ubutumwa bwa WhatsApp (Ikinyarwanda)", "WhatsApp message (Kinyarwanda)"),
-        "♻️ Hand Rwanda Ecobag\nIbikapu bikozwe n'intoki mu dupaki tw'amata twakoreshejwe: bikomeye, byiza, bikoreshwa kenshi.\n📞 Tumiza: 0791 209 808 (WhatsApp)\n🛍️ Iduka: " + shop + "\nNta myanda ipfa ubusa! 🌿"],
+        "♻️ RwandaBag Ecobag\nIbikapu bikozwe n'intoki mu dupaki tw'amata twakoreshejwe: bikomeye, byiza, bikoreshwa kenshi.\n📞 Tumiza: 0791 209 808 (WhatsApp)\n🛍️ Iduka: " + shop + "\nNta myanda ipfa ubusa! 🌿"],
       [T("Ubutumwa bwa WhatsApp (Icyongereza)", "WhatsApp message (English)"),
-        "♻️ Hand Rwanda Ecobag\nHandmade bags woven from used milk cartons: strong, beautiful and reusable.\n📞 Order: +250 791 209 808 (WhatsApp)\n🛍️ Shop: " + shop + "\nNo waste is wasted! 🌿"],
-      ["Hashtags", "#HandRwanda #Ecobag #MadeInRwanda #NoPlastic #Recycling #VisitRwanda #Kigali"]
+        "♻️ RwandaBag Ecobag\nHandmade bags woven from used milk cartons: strong, beautiful and reusable.\n📞 Order: +250 791 209 808 (WhatsApp)\n🛍️ Shop: " + shop + "\nNo waste is wasted! 🌿"],
+      ["Hashtags", "#RwandaBag #Ecobag #MadeInRwanda #NoPlastic #Recycling #VisitRwanda #Kigali"]
     ];
     var box = $("#texts"); box.textContent = "";
     texts.forEach(function (t) {
