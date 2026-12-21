@@ -495,3 +495,6 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 #home-products .size-pick button{min-width:0;padding:.3rem .15rem;font-size:.72rem}
 #home-products .size-pick button b{font-size:.8rem}
 #home-products .row{padding-left:.8rem;padding-right:.8rem}
+
+/* Members area not connected to Supabase yet: its buttons stay hidden. Delete this rule once config.js has the keys. */
+.members-soon{display:none!important}
