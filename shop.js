@@ -18,7 +18,6 @@
     bag(2, "Igikapu kinini cya feza gifite impande z’iroza", "Large silver bag with pink kitenge edges", SILVER, CARTON),
     bag(4, "Ibikapu bya feza bifite igitenge", "Silver bags with kitenge edges", SILVER, CARTON),
     bag(5, "Igikapu kinini cya feza", "Large silver tote", SILVER, CARTON),
-    bag(10, "Igikapu kigaragaza udupaki tw’amata", "Bag showing the milk cartons", SILVER, CARTON),
     bag(6, "Agakapu gatukura kaboshywe n’intoki", "Red hand-woven handbag", WOVEN, HAND),
     bag(8, "Agakapu ko ku rutugu kaboshywe mu gitenge", "Woven kitenge shoulder bag", WOVEN, HAND),
     bag(9, "Igikapu cy’igitenge n’agasakoshi kacyo", "Kitenge tote with a matching pouch", WOVEN, { rwText: "Kidozwe mu gitenge, gifite agasakoshi gasa na cyo.", enText: "Sewn from kitenge, with a matching pouch." }),
@@ -43,8 +42,8 @@
       rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
   });
   // extra photos for the first 13 bags: { bag id: [shop photo codes] }
-  // (a name with "/" is a full path; the tall kitenge bag b13 is now part of b04)
-  var MORE = { b04: ["photos/collection/bag-13.jpg", "061"], b05: ["001"] };
+  // (a name with "/" is a full path; the tall kitenge bag b13 is now part of b04, the milk carton bag b10 part of p218)
+  var MORE = { b04: ["photos/collection/bag-13.jpg", "061"], b05: ["001"], p218: ["photos/collection/bag-10.jpg"] };
   PRODUCTS.forEach(function (p) {
     if (MORE[p.id]) p.photos = [p.photo].concat(MORE[p.id].map(function (x) { return x.indexOf("/") > -1 ? x : "photos/shop/" + x + ".jpg"; }));
   });
