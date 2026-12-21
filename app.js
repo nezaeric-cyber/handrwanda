@@ -89,7 +89,7 @@
   function show(i) {
     at = (i + items.length) % items.length;
     var it = items[at], w = WORDS[lang];
-    lbImg.src = it.src;
+    lbImg.src = it.el.dataset.full || it.el.getAttribute("src") || it.src;   // the photo the card shows now
     lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
     var cap = it.cap ? it.cap.textContent : "";
     lbImg.alt = cap;

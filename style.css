@@ -485,3 +485,8 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .pic-prev{left:.4rem}.pic-next{right:.4rem}
 .pic-prev:hover,.pic-next:hover{background:var(--green)}
 .pic-count{position:absolute;bottom:.5rem;right:.6rem;background:rgba(15,61,36,.82);color:#fff;font-size:.8rem;font-weight:700;padding:.1rem .55rem;border-radius:99px}
+
+/* all our bags: cards with several photos take turns */
+.show-item img{height:auto;transition:opacity .3s ease,transform .4s}
+.show-item img.fade{opacity:0}
+.show-count{position:absolute;top:.6rem;right:.6rem;background:rgba(15,61,36,.78);color:#fff;font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;z-index:2}
