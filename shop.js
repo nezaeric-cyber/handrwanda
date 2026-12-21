@@ -36,7 +36,7 @@
     wk: { rw: "Igikapu cy’igitenge", en: "Kitenge bag", prices: WOVEN, text: { rwText: "Gikozwe mu gitenge n’intoki i Kigali.", enText: "Made with kitenge by hand in Kigali." }, group: "woven" },
     wp: { rw: "Igikapu cy’impapuro kiboshye", en: "Woven paper bag", prices: WOVEN, text: { rwText: "Kiboshywe n’intoki mu mpapuro z’ibinyamakuru.", enText: "Hand-woven from newspaper and magazine paper." }, group: "woven" }
   };
-  ["034:sk","037+041+036:sk","042:sk","045+047+050+051:sk","072+074:sk","077:sk","093:sk","100+076:sk","205+204:wk","206:wk","207:wp","208:wp","209:wp","210:wp","211:wp","218:mc","220:wk","227:wc","240:wp","243:mc","001:wc","008:wc","027:wc","030:wp","245:wc"].forEach(function (s) {
+  ["034:sk","037+041+036:sk","042:sk","045+047+050+051:sk","072+074:sk","077:sk","093:sk","100+076:sk","205+204:wk","206:wk","207:wp","208:wp","209:wp","210:wp","211:wp","218:mc","227:wc","240:wp","243:mc","008:wc","027:wc","030:wp","245:wc"].forEach(function (s) {
     // "037+041" = one bag shown in several photos (arrows on the card switch between them)
     var cs = s.split(":")[0].split("+"), c = cs[0], k = KINDS[s.split(":")[1]], no = "Nº " + c.toUpperCase();
     PRODUCTS.push({ id: "p" + c, photo: "photos/shop/" + c + ".jpg", prices: k.prices, group: k.group,
@@ -44,7 +44,7 @@
       rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
   });
   // extra photos for the first 13 bags: { bag id: [shop photo codes] }
-  var MORE = { b13: ["061"] };
+  var MORE = { b13: ["061"], b05: ["001"] };
   PRODUCTS.forEach(function (p) {
     if (MORE[p.id]) p.photos = [p.photo].concat(MORE[p.id].map(function (x) { return "photos/shop/" + x + ".jpg"; }));
   });
