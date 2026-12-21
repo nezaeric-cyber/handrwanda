@@ -36,9 +36,11 @@
     wk: { rw: "Igikapu cy’igitenge", en: "Kitenge bag", prices: WOVEN, text: { rwText: "Gikozwe mu gitenge n’intoki i Kigali.", enText: "Made with kitenge by hand in Kigali." }, group: "woven" },
     wp: { rw: "Igikapu cy’impapuro kiboshye", en: "Woven paper bag", prices: WOVEN, text: { rwText: "Kiboshywe n’intoki mu mpapuro z’ibinyamakuru.", enText: "Hand-woven from newspaper and magazine paper." }, group: "woven" }
   };
-  ["034:sk","036:sk","037:sk","041:sk","042:sk","045:sk","047:sk","050:sk","051:sk","052:sk","054:sk","055:sk","056:sk","058:sk","061:sk","062:sk","064:sk","065:sk","070:sk","071:sk","072:sk","074:sk","075:sk","076:sk","077:sk","092:sk","093:sk","097:sk","100:sk","166:sk","192:sk","204:wk","205:wk","206:wk","207:wp","208:wp","209:wp","210:wp","211:wp","218:mc","220:wk","227:wc","240:wp","243:mc","001:wc","008:wc","027:wc","030:wp","245:wc"].forEach(function (s) {
-    var c = s.split(":")[0], k = KINDS[s.split(":")[1]], no = "Nº " + c.toUpperCase();
+  ["034:sk","036:sk","037+041:sk","042:sk","045:sk","047:sk","050:sk","051:sk","052:sk","054:sk","055:sk","056:sk","058:sk","061:sk","062:sk","064:sk","065:sk","070:sk","071:sk","072:sk","074:sk","075:sk","076:sk","077:sk","092:sk","093:sk","097:sk","100:sk","166:sk","192:sk","204:wk","205:wk","206:wk","207:wp","208:wp","209:wp","210:wp","211:wp","218:mc","220:wk","227:wc","240:wp","243:mc","001:wc","008:wc","027:wc","030:wp","245:wc"].forEach(function (s) {
+    // "037+041" = one bag shown in several photos (arrows on the card switch between them)
+    var cs = s.split(":")[0].split("+"), c = cs[0], k = KINDS[s.split(":")[1]], no = "Nº " + c.toUpperCase();
     PRODUCTS.push({ id: "p" + c, photo: "photos/shop/" + c + ".jpg", prices: k.prices, group: k.group,
+      photos: cs.map(function (x) { return "photos/shop/" + x + ".jpg"; }),
       rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
   });
   PRODUCTS.forEach(function (p) { if (!p.group) p.group = p.prices === WOVEN ? "woven" : "silver"; });
@@ -47,6 +49,7 @@
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem("hr-cart") || "{}") || {}; } catch (e) { cart = {}; }
 
+  var view = {};     // bag id -> photo index shown on its card
   var chosen = {};   // bag id -> size index shown on its card
   function money(n) { return n.toLocaleString("en-US") + " RWF"; }
   function find(id) { return PRODUCTS.filter(function (x) { return x.id === id; })[0]; }
@@ -62,6 +65,18 @@
     save(); render();
   }
 
+
+  function pics(p) {
+    var list = p.photos || [p.photo], i = (view[p.id] || 0) % list.length;
+    var img = el("img", { src: list[i], alt: name(p), loading: "lazy", width: "600", height: "600" });
+    if (list.length < 2) return img;
+    function go(d) { view[p.id] = (i + d + list.length) % list.length; render(); }
+    return el("div", { class: "pics" }, [img,
+      el("button", { type: "button", class: "pic-prev", "aria-label": H.t("Ifoto ibanza", "Previous photo"), text: "‹", onclick: function () { go(-1); } }),
+      el("button", { type: "button", class: "pic-next", "aria-label": H.t("Ifoto ikurikira", "Next photo"), text: "›", onclick: function () { go(1); } }),
+      el("span", { class: "pic-count", text: (i + 1) + " / " + list.length })
+    ]);
+  }
   function render() {
     var grid = document.getElementById("products");
     grid.textContent = "";
@@ -77,7 +92,7 @@
     PRODUCTS.filter(function (p) { return filter === "all" || p.group === filter; }).forEach(function (p) {
       var si = chosen[p.id] || 0, key = p.id + ":" + si, q = cart[key] || 0;
       grid.appendChild(el("article", { class: "card product" }, [
-        el("img", { src: p.photo, alt: name(p), loading: "lazy", width: "600", height: "600" }),
+        pics(p),
         el("h3", { text: name(p) }),
         el("p", { text: H.lang === "rw" ? p.rwText : p.enText }),
         el("div", { class: "size-pick", role: "group", "aria-label": H.t("Ingano", "Size") }, SIZES.map(function (z, i) {

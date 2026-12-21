@@ -476,3 +476,12 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 @media (max-width:900px){.campaign{grid-template-columns:1fr;gap:1.6rem}}
 #campaign{scroll-margin-top:64px}
 @media (min-width:901px) and (max-width:1020px){nav a.nav-btn{padding:.1rem .5rem}.top{gap:.4rem}}
+
+/* shop card with several photos of the same bag */
+.pics{position:relative}
+.pics img{display:block;width:100%}
+.pic-prev,.pic-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;
+  background:rgba(15,61,36,.82);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.pic-prev{left:.4rem}.pic-next{right:.4rem}
+.pic-prev:hover,.pic-next:hover{background:var(--green)}
+.pic-count{position:absolute;bottom:.5rem;right:.6rem;background:rgba(15,61,36,.82);color:#fff;font-size:.8rem;font-weight:700;padding:.1rem .55rem;border-radius:99px}
