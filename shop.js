@@ -15,7 +15,6 @@
     bag(7, "Igikapu cyo guhahiramo kiboshye", "Woven grocery bag", WOVEN, HAND),
     bag(3, "Igikapu cya feza gifite igitenge cy’icyatsi n’umutuku", "Silver bag with green and red kitenge", SILVER, CARTON),
     bag(1, "Ibikapu bya feza bifite impande z’ubururu", "Silver bags with blue kitenge edges", SILVER, CARTON),
-    bag(2, "Igikapu kinini cya feza gifite impande z’iroza", "Large silver bag with pink kitenge edges", SILVER, CARTON),
     bag(4, "Ibikapu bya feza bifite igitenge", "Silver bags with kitenge edges", SILVER, CARTON),
     bag(5, "Igikapu kinini cya feza", "Large silver tote", SILVER, CARTON),
     bag(6, "Agakapu gatukura kaboshywe n’intoki", "Red hand-woven handbag", WOVEN, HAND),
@@ -42,8 +41,8 @@
       rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
   });
   // extra photos for the first 13 bags: { bag id: [shop photo codes] }
-  // (a name with "/" is a full path; the tall kitenge bag b13 is now part of b04, the milk carton bag b10 part of p218)
-  var MORE = { b04: ["photos/collection/bag-13.jpg", "061"], b05: ["001"], p218: ["photos/collection/bag-10.jpg"] };
+  // (a name with "/" is a full path; b02 is now part of b03, b13 part of b04, b10 part of p218)
+  var MORE = { b03: ["photos/collection/bag-02.jpg"], b04: ["photos/collection/bag-13.jpg"], b05: ["001"], p218: ["photos/collection/bag-10.jpg"] };
   PRODUCTS.forEach(function (p) {
     if (MORE[p.id]) p.photos = [p.photo].concat(MORE[p.id].map(function (x) { return x.indexOf("/") > -1 ? x : "photos/shop/" + x + ".jpg"; }));
   });
@@ -70,15 +69,31 @@
   }
 
 
+  var loaded = {};   // photos already shown once: no lazy loading for them after a re-render
+  function photo(src, alt) {
+    var img = el("img", { src: src, alt: alt, width: "600", height: "600", loading: loaded[src] ? null : "lazy" });
+    img.addEventListener("load", function () { loaded[src] = true; });
+    return img;
+  }
   function pics(p) {
     var list = p.photos || [p.photo], i = (view[p.id] || 0) % list.length;
-    var img = el("img", { src: list[i], alt: name(p), loading: "lazy", width: "600", height: "600" });
+    var img = photo(list[i], name(p));
     if (list.length < 2) return img;
-    function go(d) { view[p.id] = (i + d + list.length) % list.length; render(); }
+    var count = el("span", { class: "pic-count", text: (i + 1) + " / " + list.length });
+    // arrows change only this card's photo (no re-render of the whole shop, so the photo never goes blank)
+    function go(d) {
+      i = (i + d + list.length) % list.length; view[p.id] = i;
+      img.removeAttribute("loading"); img.src = list[i];
+      count.textContent = (i + 1) + " / " + list.length;
+    }
+    // fetch the card's other photos in advance so they appear at once
+    img.addEventListener("load", function () {
+      list.forEach(function (src) { if (!loaded[src]) { var pre = new Image(); pre.onload = function () { loaded[src] = true; }; pre.src = src; } });
+    }, { once: true });
     return el("div", { class: "pics" }, [img,
       el("button", { type: "button", class: "pic-prev", "aria-label": H.t("Ifoto ibanza", "Previous photo"), text: "‹", onclick: function () { go(-1); } }),
       el("button", { type: "button", class: "pic-next", "aria-label": H.t("Ifoto ikurikira", "Next photo"), text: "›", onclick: function () { go(1); } }),
-      el("span", { class: "pic-count", text: (i + 1) + " / " + list.length })
+      count
     ]);
   }
   function render() {
