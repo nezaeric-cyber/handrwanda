@@ -454,3 +454,4 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .shop-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .shop-filter button{border:2px solid var(--green);background:#fff;color:var(--green-dark);border-radius:99px;padding:.4rem .9rem;font-weight:600;cursor:pointer;font:inherit;font-size:.9rem}
 .shop-filter button[aria-pressed="true"]{background:var(--green);color:#fff}
+.proj-img.weave{background-image:url("photos/work-weaving.jpg");background-position:center 0%}
