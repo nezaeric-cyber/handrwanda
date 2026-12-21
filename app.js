@@ -35,9 +35,10 @@
     b.addEventListener("click", function (ev) {
       ev.preventDefault();
       var item = b.getAttribute("data-item-" + lang);
+      var priced = /RWF/.test(item);   // the bag cards already name the size and its price
       openWhatsApp(lang === "rw"
-        ? "Muraho Hand Rwanda! Ndifuza gutumiza: " + item + ". Igiciro ni angahe?"
-        : "Hello Hand Rwanda! I would like to order: " + item + ". What is the price?");
+        ? "Muraho Hand Rwanda! Ndifuza gutumiza: " + item + "." + (priced ? "" : " Igiciro ni angahe?")
+        : "Hello Hand Rwanda! I would like to order: " + item + "." + (priced ? "" : " What is the price?"));
     });
   });
 

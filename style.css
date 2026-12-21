@@ -490,3 +490,8 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .show-item img{height:auto;transition:opacity .3s ease,transform .4s}
 .show-item img.fade{opacity:0}
 .show-count{position:absolute;top:.6rem;right:.6rem;background:rgba(15,61,36,.78);color:#fff;font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;z-index:2}
+/* homepage products: 4 shop-style cards side by side, the 3 sizes on one row */
+#home-products .size-pick{padding:0 .8rem .8rem;gap:.25rem;flex-wrap:nowrap}
+#home-products .size-pick button{min-width:0;padding:.3rem .15rem;font-size:.72rem}
+#home-products .size-pick button b{font-size:.8rem}
+#home-products .row{padding-left:.8rem;padding-right:.8rem}

@@ -90,3 +90,62 @@ window.HR_BAGS = (function () {
   });
   if (!still && turns.length) setInterval(function () { turns.forEach(function (t) { t(); }); }, 3500);
 })();
+
+// Homepage "Products & services": 4 bags drawn like the shop cards (photos with arrows, sizes, price, Order on WhatsApp).
+(function () {
+  var box = document.getElementById("home-products");
+  if (!box) return;
+  var lang = "rw";
+  try { lang = localStorage.getItem("hr-lang") || "rw"; } catch (e) {}
+  var B = window.HR_BAGS;
+  function money(n) { return n.toLocaleString("en-US") + " RWF"; }
+  function mk(tag, cls, rw, en) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (rw != null) { e.setAttribute("data-rw", rw); e.setAttribute("data-en", en); e.textContent = lang === "en" ? en : rw; }
+    return e;
+  }
+  ["b07", "b04", "b06", "b08"].forEach(function (id) {
+    var p = B.PRODUCTS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    var list = p.photos || [p.photo], at = 0, si = 0;
+    var card = mk("article", "card product");
+    var img = document.createElement("img");
+    img.src = list[0]; img.alt = p.en; img.loading = "lazy"; img.width = 600; img.height = 600;
+    if (list.length > 1) {
+      var pics = mk("div", "pics"), count = mk("span", "pic-count");
+      count.textContent = "1 / " + list.length;
+      var go = function (d) { at = (at + d + list.length) % list.length; img.src = list[at]; count.textContent = (at + 1) + " / " + list.length; };
+      var prev = mk("button", "pic-prev"), next = mk("button", "pic-next");
+      prev.type = next.type = "button"; prev.textContent = "‹"; next.textContent = "›";
+      prev.setAttribute("aria-label", lang === "en" ? "Previous photo" : "Ifoto ibanza");
+      next.setAttribute("aria-label", lang === "en" ? "Next photo" : "Ifoto ikurikira");
+      prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
+      pics.appendChild(img); pics.appendChild(prev); pics.appendChild(next); pics.appendChild(count);
+      card.appendChild(pics);
+    } else card.appendChild(img);
+    card.appendChild(mk("h3", "", p.rw, p.en));
+    card.appendChild(mk("p", "", p.rwText, p.enText));
+    var pick = mk("div", "size-pick"), price = mk("span", "price"), order = mk("a", "btn small order", "Tumiza", "Order");
+    pick.setAttribute("role", "group");
+    function choose(i) {
+      si = i; price.textContent = money(p.prices[i]);
+      [].forEach.call(pick.children, function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+      // the WhatsApp message (app.js) names the bag, the size and its price
+      order.setAttribute("data-item-rw", p.rw + " (" + B.SIZES[i].rw + ", " + money(p.prices[i]) + ")");
+      order.setAttribute("data-item-en", p.en + " (" + B.SIZES[i].en + ", " + money(p.prices[i]) + ")");
+    }
+    B.SIZES.forEach(function (z, i) {
+      var b = mk("button"); b.type = "button";
+      b.appendChild(mk("b", "", z.rw, z.en));
+      var s = mk("span"); s.textContent = money(p.prices[i]); b.appendChild(s);
+      b.onclick = function () { choose(i); };
+      pick.appendChild(b);
+    });
+    var row = mk("div", "row");
+    row.appendChild(price); row.appendChild(order);
+    card.appendChild(pick); card.appendChild(row);
+    choose(0);
+    box.appendChild(card);
+  });
+})();
