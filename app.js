@@ -66,7 +66,7 @@
     en: { close: "Close", prev: "Previous photo", next: "Next photo", of: "of" }
   };
   var items = [];
-  document.querySelectorAll(".proj-img, .product img, .show-item img, .gallery img, .manager img").forEach(function (el) {
+  document.querySelectorAll(".proj-img, .product img, .show-item img, .gallery img, .manager img, .camp-poster img").forEach(function (el) {
     var src = el.dataset.full || el.getAttribute("src");
     if (!src) return;
     var box = el.closest(".card, figure");
