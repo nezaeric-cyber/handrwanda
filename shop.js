@@ -14,7 +14,6 @@
   var PRODUCTS = [
     bag(7, "Igikapu cyo guhahiramo kiboshye", "Woven grocery bag", WOVEN, HAND),
     bag(3, "Igikapu cya feza gifite igitenge cy’icyatsi n’umutuku", "Silver bag with green and red kitenge", SILVER, CARTON),
-    bag(13, "Igikapu kirekire gifite igitenge", "Tall bag with kitenge edges", SILVER, CARTON),
     bag(1, "Ibikapu bya feza bifite impande z’ubururu", "Silver bags with blue kitenge edges", SILVER, CARTON),
     bag(2, "Igikapu kinini cya feza gifite impande z’iroza", "Large silver bag with pink kitenge edges", SILVER, CARTON),
     bag(4, "Ibikapu bya feza bifite igitenge", "Silver bags with kitenge edges", SILVER, CARTON),
@@ -44,9 +43,10 @@
       rw: k.rw + " · " + no, en: k.en + " · " + no, rwText: k.text.rwText, enText: k.text.enText });
   });
   // extra photos for the first 13 bags: { bag id: [shop photo codes] }
-  var MORE = { b13: ["061"], b05: ["001"] };
+  // (a name with "/" is a full path; the tall kitenge bag b13 is now part of b04)
+  var MORE = { b04: ["photos/collection/bag-13.jpg", "061"], b05: ["001"] };
   PRODUCTS.forEach(function (p) {
-    if (MORE[p.id]) p.photos = [p.photo].concat(MORE[p.id].map(function (x) { return "photos/shop/" + x + ".jpg"; }));
+    if (MORE[p.id]) p.photos = [p.photo].concat(MORE[p.id].map(function (x) { return x.indexOf("/") > -1 ? x : "photos/shop/" + x + ".jpg"; }));
   });
   PRODUCTS.forEach(function (p) { if (!p.group) p.group = p.prices === WOVEN ? "woven" : "silver"; });
   var FILTERS = [{ id: "all", rw: "Byose", en: "All" }, { id: "silver", rw: "Bya feza · 1,000+", en: "Silver · 1,000+" }, { id: "woven", rw: "Biboshye n’igitenge · 5,000+", en: "Woven & kitenge · 5,000+" }];
