@@ -498,3 +498,9 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 
 /* Members area not connected to Supabase yet: its buttons stay hidden. Delete this rule once config.js has the keys. */
 .members-soon{display:none!important}
+
+/* apps for sale on the shop page */
+.app-shop{margin-top:2.5rem}
+.app-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem}
+.app-card img{width:96px;height:96px;border-radius:22px}
+.app-card p{flex:1;color:var(--soft);margin:0}
