@@ -209,7 +209,7 @@ form input,form textarea{background:#f6fdf8;border-color:#bfe9cb}
 .tag{border:2px solid var(--sky)}
 /* Inyange carton picture on the Tetra Pak project */
 .proj-img{height:200px;margin:-1.5rem -1.5rem 1rem;border-radius:var(--r) var(--r) 0 0;
-  background:#fff url("photos/tetra-pak-to-ecobag.jpg") right center/cover no-repeat;border-bottom:1px solid #d9f5e1}
+  background:#fff url("photos/tetra-pak-to-ecobag.jpg") right bottom/cover no-repeat;border-bottom:1px solid #d9f5e1}
 
 /* ---------- colours of a milk carton: blue, white milk, green grass, orange ---------- */
 :root{--carton-blue:#1d5fb4;--carton-blue-dark:#123f7d;--grass:#6cbf3f;--milk-orange:#f39c32}
