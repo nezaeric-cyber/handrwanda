@@ -118,8 +118,8 @@ window.HR_BAGS = (function () {
       var go = function (d) { at = (at + d + list.length) % list.length; img.src = list[at]; count.textContent = (at + 1) + " / " + list.length; };
       var prev = mk("button", "pic-prev"), next = mk("button", "pic-next");
       prev.type = next.type = "button"; prev.textContent = "‹"; next.textContent = "›";
-      prev.setAttribute("aria-label", lang === "en" ? "Previous photo" : "Ifoto ibanza");
-      next.setAttribute("aria-label", lang === "en" ? "Next photo" : "Ifoto ikurikira");
+      prev.setAttribute("aria-label", lang === "rw" ? "Ifoto ibanza" : window.HR_TR(lang, "Previous photo"));
+      next.setAttribute("aria-label", lang === "rw" ? "Ifoto ikurikira" : window.HR_TR(lang, "Next photo"));
       prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
       pics.appendChild(img); pics.appendChild(prev); pics.appendChild(next); pics.appendChild(count);
       card.appendChild(pics);
@@ -133,6 +133,7 @@ window.HR_BAGS = (function () {
       [].forEach.call(pick.children, function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
       // the WhatsApp message (app.js) names the bag, the size and its price
       order.setAttribute("data-item-rw", p.rw + " (" + B.SIZES[i].rw + ", " + money(p.prices[i]) + ")");
+      ["fr", "sw"].forEach(function (l) { order.setAttribute("data-item-" + l, window.HR_TR(l, p.en) + " (" + window.HR_TR(l, B.SIZES[i].en) + ", " + money(p.prices[i]) + ")"); });
       order.setAttribute("data-item-en", p.en + " (" + B.SIZES[i].en + ", " + money(p.prices[i]) + ")");
     }
     B.SIZES.forEach(function (z, i) {

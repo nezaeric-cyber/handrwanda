@@ -17,7 +17,7 @@
   Object.keys(cart).forEach(function (k) { var x = parts(k); if (!x.p || !(x.s >= 0 && x.s < 3)) delete cart[k]; });
 
   function save() { try { localStorage.setItem("hr-cart", JSON.stringify(cart)); } catch (e) {} }
-  function name(p) { return H.lang === "rw" ? p.rw : p.en; }
+  function name(p) { return H.t(p.rw, p.en); }
 
   function setQty(key, n) {
     n = Math.max(0, Math.min(99, n | 0));
@@ -62,7 +62,7 @@
       FILTERS.forEach(function (f) {
         var n = PRODUCTS.filter(function (p) { return f.id === "all" || p.group === f.id; }).length;
         bar.appendChild(el("button", { type: "button", "aria-pressed": String(filter === f.id), onclick: function () { filter = f.id; render(); } },
-          [el("span", { text: (H.lang === "rw" ? f.rw : f.en) + " (" + n + ")" })]));
+          [el("span", { text: (H.t(f.rw, f.en)) + " (" + n + ")" })]));
       });
     }
     PRODUCTS.filter(function (p) { return filter === "all" || p.group === filter; }).forEach(function (p) {
@@ -70,10 +70,10 @@
       grid.appendChild(el("article", { class: "card product" }, [
         pics(p),
         el("h3", { text: name(p) }),
-        el("p", { text: H.lang === "rw" ? p.rwText : p.enText }),
+        el("p", { text: H.t(p.rwText, p.enText) }),
         el("div", { class: "size-pick", role: "group", "aria-label": H.t("Ingano", "Size") }, SIZES.map(function (z, i) {
           return el("button", { type: "button", "aria-pressed": String(i === si), onclick: function () { chosen[p.id] = i; render(); } }, [
-            el("b", { text: H.lang === "rw" ? z.rw : z.en }), el("span", { text: money(p.prices[i]) })
+            el("b", { text: H.t(z.rw, z.en) }), el("span", { text: money(p.prices[i]) })
           ]);
         })),
         el("div", { class: "row" }, [
@@ -95,7 +95,7 @@
       list.appendChild(el("li", null, [
         el("span", null, [
           el("span", { text: cart[key] + " × " + name(x.p) }),
-          el("small", { text: (H.lang === "rw" ? SIZES[x.s].rw : SIZES[x.s].en) + " · " + money(sum) })
+          el("small", { text: (H.t(SIZES[x.s].rw, SIZES[x.s].en)) + " · " + money(sum) })
         ]),
         el("button", { type: "button", class: "link", text: H.t("Kuramo", "Remove"), onclick: function () { setQty(key, 0); } })
       ]));
@@ -134,7 +134,8 @@
     }
 
     var text = H.t("Muraho RwandaBag! Ndatumiza:", "Hello RwandaBag! My order:") + "\n" +
-      items.map(function (i) { return "• " + i.qty + " × " + (H.lang === "rw" ? i.name.split(" / ")[0] : i.name.split(" / ")[1]) + " – " + money(i.price * i.qty); }).join("\n") +
+      items.map(function (i) { var b = find(i.id), z = SIZES.filter(function (s) { return s.en === i.size; })[0];
+        return "• " + i.qty + " × " + name(b) + " (" + H.t(z.rw, z.en) + ") – " + money(i.price * i.qty); }).join("\n") +
       "\n" + H.t("Igiteranyo", "Total") + ": " + money(total) +
       "\n" + H.t("Izina", "Name") + ": " + order.customer_name +
       "\n" + H.t("Telefone", "Phone") + ": " + order.phone +

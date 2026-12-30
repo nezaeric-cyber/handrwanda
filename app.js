@@ -6,6 +6,7 @@
 
   function setLang(l) {
     lang = l;
+    window.HR_TR.fill(l);
     document.documentElement.lang = l;
     document.querySelectorAll("[data-" + l + "]").forEach(function (el) {
       el.textContent = el.getAttribute("data-" + l);
@@ -34,10 +35,14 @@
     b.href = "#";
     b.addEventListener("click", function (ev) {
       ev.preventDefault();
-      var item = b.getAttribute("data-item-" + lang);
+      var item = b.getAttribute("data-item-" + lang) || b.getAttribute("data-item-en");
       var priced = /RWF/.test(item);   // the bag cards already name the size and its price
       openWhatsApp(lang === "rw"
         ? "Muraho RwandaBag! Ndifuza gutumiza: " + item + "." + (priced ? "" : " Igiciro ni angahe?")
+        : lang === "fr"
+        ? "Bonjour RwandaBag ! Je voudrais commander : " + item + "." + (priced ? "" : " Quel est le prix ?")
+        : lang === "sw"
+        ? "Habari RwandaBag! Ningependa kuagiza: " + item + "." + (priced ? "" : " Bei ni kiasi gani?")
         : "Hello RwandaBag! I would like to order: " + item + "." + (priced ? "" : " What is the price?"));
     });
   });
@@ -46,7 +51,7 @@
   document.getElementById("form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = ev.target;
-    openWhatsApp((lang === "rw" ? "Muraho, ndi " : "Hello, I am ") + f.name.value.trim() + ".\n" + f.msg.value.trim());
+    openWhatsApp((lang === "rw" ? "Muraho, ndi " : lang === "fr" ? "Bonjour, je suis " : lang === "sw" ? "Habari, mimi ni " : "Hello, I am ") + f.name.value.trim() + ".\n" + f.msg.value.trim());
   });
 
   // sections slide up when they come on screen (sectionFade of the old index pages)
@@ -64,7 +69,9 @@
   // ---------- photo preview ----------
   var WORDS = {
     rw: { close: "Funga", prev: "Ifoto ibanza", next: "Ifoto ikurikira", of: "kuri" },
-    en: { close: "Close", prev: "Previous photo", next: "Next photo", of: "of" }
+    en: { close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
+    fr: { close: "Fermer", prev: "Photo précédente", next: "Photo suivante", of: "sur" },
+    sw: { close: "Funga", prev: "Picha iliyotangulia", next: "Picha inayofuata", of: "kati ya" }
   };
   var items = [];
   document.querySelectorAll(".proj-img, .product img, .show-item img, .gallery img, .manager img, .camp-poster img").forEach(function (el) {

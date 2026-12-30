@@ -5,6 +5,7 @@ window.HR = (function () {
 
   function setLang(l) {
     lang = l;
+    window.HR_TR.fill(l);
     document.documentElement.lang = l;
     document.querySelectorAll("[data-" + l + "]").forEach(function (el) {
       el.textContent = el.getAttribute("data-" + l);
@@ -52,14 +53,14 @@ window.HR = (function () {
     WHATSAPP: "250791209808",
     db: db,
     el: el,
-    t: function (rw, en) { return lang === "rw" ? rw : en; },
+    t: function (rw, en) { return lang === "rw" ? rw : window.HR_TR(lang, en); },
     get lang() { return lang; },
     setLang: setLang,
     whatsapp: function (text) {
       window.open("https://wa.me/" + api.WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     },
     date: function (d) {
-      return new Date(d).toLocaleString(lang === "rw" ? "rw-RW" : "en-GB",
+      return new Date(d).toLocaleString(lang === "rw" ? "rw-RW" : lang === "fr" ? "fr-FR" : lang === "sw" ? "sw" : "en-GB",
         { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     }
   };
