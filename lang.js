@@ -17,3 +17,57 @@ window.HR_TR.fill = function (l) {
   document.querySelectorAll("[data-en]").forEach(function (e) { e.setAttribute("data-" + l, window.HR_TR(l, e.getAttribute("data-en"))); });
   document.querySelectorAll("[data-ph-en]").forEach(function (e) { e.setAttribute("data-ph-" + l, window.HR_TR(l, e.getAttribute("data-ph-en"))); });
 };
+
+// Language switch: two buttons show at a time and the next language slides in every 2 seconds.
+// It waits while someone touches it, and shows all buttons at once for keyboard users or when the phone asks for less motion.
+(function () {
+  var EVERY = 2000, SLIDE = 400, AFTER_CHOICE = 6000;
+  var box = document.querySelector(".lang");
+  if (!box || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var track = document.createElement("div"), timer = null, held = false, sliding = false;
+  track.className = "lang-track";
+  while (box.firstElementChild) track.appendChild(box.firstElementChild);
+  box.appendChild(track);
+  box.classList.add("turning");
+
+  function first(l) {   // bring this language to the front
+    for (var n = 0; n < track.children.length && track.firstElementChild.dataset.lang !== l; n++) track.appendChild(track.firstElementChild);
+  }
+  function wait(ms) { clearTimeout(timer); timer = setTimeout(next, ms); }
+  function settle() {
+    if (!sliding) return;
+    sliding = false;
+    track.style.transition = "none"; track.style.transform = "";
+    track.appendChild(track.firstElementChild);
+  }
+  function next() {
+    if (held || document.hidden || box.classList.contains("all")) { wait(EVERY); return; }
+    sliding = true;
+    track.style.transition = "transform " + SLIDE + "ms ease-in-out";
+    track.style.transform = "translateX(-" + track.firstElementChild.offsetWidth + "px)";
+    timer = setTimeout(function () {
+      if (held) { timer = setTimeout(function () { settle(); wait(EVERY); }, SLIDE); return; }   // a finger is on it: do not move the button away
+      settle(); wait(EVERY);
+    }, SLIDE + 20);
+  }
+  box.addEventListener("pointerenter", function () { held = true; });
+  box.addEventListener("pointerdown", function () { held = true; });
+  ["pointerleave", "pointercancel"].forEach(function (e) { box.addEventListener(e, function () { held = false; }); });
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button");
+    if (!b) return;
+    sliding = false; track.style.transition = "none"; track.style.transform = "";
+    if (!box.classList.contains("all")) first(b.dataset.lang);   // the chosen language stays in view for a while
+    wait(AFTER_CHOICE);
+  });
+  box.addEventListener("focusin", function (ev) {
+    if (!ev.target.matches(":focus-visible")) return;
+    settle(); box.classList.add("all"); box.scrollLeft = 0;
+  });
+  box.addEventListener("focusout", function (ev) { if (!box.contains(ev.relatedTarget)) box.classList.remove("all"); });
+
+  var now = "rw";
+  try { now = localStorage.getItem("hr-lang") || "rw"; } catch (e) {}
+  first(now);
+  wait(EVERY);
+})();
