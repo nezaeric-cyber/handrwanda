@@ -23,7 +23,23 @@ window.HR_TR.fill = function (l) {
 (function () {
   var EVERY = 2000, SLIDE = 400, AFTER_CHOICE = 6000;
   var box = document.querySelector(".lang");
-  if (!box || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  if (!box) return;
+  var now = "rw";
+  try { now = localStorage.getItem("hr-lang") || "rw"; } catch (e) {}
+
+  // small line under the switch: "Choose language", in the language at the front
+  var HINT = { rw: "Hitamo ururimi", en: "Choose language", fr: "Choisir la langue", sw: "Chagua lugha" };
+  var wrap = document.createElement("div"), hint = document.createElement("small");
+  wrap.className = "lang-wrap"; hint.className = "lang-hint"; hint.setAttribute("aria-hidden", "true");
+  box.parentNode.insertBefore(wrap, box); wrap.appendChild(box); wrap.appendChild(hint);
+  function tell(l) {
+    if (hint.lang === l) return;
+    hint.lang = l; hint.textContent = HINT[l] || HINT.en;
+    hint.classList.remove("in"); void hint.offsetWidth; hint.classList.add("in");
+  }
+  tell(now);
+  box.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) tell(b.dataset.lang); });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var track = document.createElement("div"), timer = null, held = false, sliding = false;
   track.className = "lang-track";
   while (box.firstElementChild) track.appendChild(box.firstElementChild);
@@ -39,6 +55,7 @@ window.HR_TR.fill = function (l) {
     sliding = false;
     track.style.transition = "none"; track.style.transform = "";
     track.appendChild(track.firstElementChild);
+    tell(track.firstElementChild.dataset.lang);
   }
   function next() {
     if (held || document.hidden || box.classList.contains("all")) { wait(EVERY); return; }
@@ -66,8 +83,6 @@ window.HR_TR.fill = function (l) {
   });
   box.addEventListener("focusout", function (ev) { if (!box.contains(ev.relatedTarget)) box.classList.remove("all"); });
 
-  var now = "rw";
-  try { now = localStorage.getItem("hr-lang") || "rw"; } catch (e) {}
   first(now);
   wait(EVERY);
 })();
