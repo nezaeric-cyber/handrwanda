@@ -519,3 +519,6 @@ nav a.nav-btn:hover{background:#fff;color:var(--green-dark)}
 .lang-hint.in{animation:lang-hint .4s ease-out}
 @keyframes lang-hint{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lang-hint.in{animation:none}}
+
+/* woven-carton recycling symbol in the header */
+.logo{background:#fff}.logo img{width:30px;height:30px;display:block}
