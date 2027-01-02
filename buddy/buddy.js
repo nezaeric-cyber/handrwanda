@@ -318,7 +318,8 @@ for (let row = 0; row < 8; row++) for (let col = 0; col < 8; col++) {
 const woven = new THREE.CanvasTexture(weave);
 woven.colorSpace = THREE.SRGBColorSpace;
 const bag = new THREE.Group();
-bag.position.set(-0.55, 0.92, 0.9);
+bag.position.set(-0.47, 0.9, 0.95);
+bag.scale.setScalar(1.4);
 bag.rotation.set(-0.08, -0.22, 0.07);
 torso.add(bag);
 const bodyGeo = new THREE.BoxGeometry(0.78, 0.66, 0.24);
@@ -336,7 +337,7 @@ const hide = new THREE.MeshStandardMaterial({ color: 0x9a5524, roughness: 0.5 })
 const cord = (parent, points, radius) => parent.add(new THREE.Mesh(
   new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), 48, radius, 10), hide));
 cord(bag, [[-0.2, 0.34, 0.08], [-0.13, 0.52, 0.09], [0.13, 0.52, 0.09], [0.2, 0.34, 0.08]], 0.028); // handle
-cord(torso, [[-0.24, 1.23, 0.9], [-0.02, 1.52, 0.76], [0.25, 1.86, 0.68], [0.5, 2.2, 0.55], [0.62, 2.48, 0.18], [0.55, 2.42, -0.3]], 0.045);
+cord(torso, [[-0.14, 1.32, 0.94], [-0.02, 1.52, 0.76], [0.25, 1.86, 0.68], [0.5, 2.2, 0.55], [0.62, 2.48, 0.18], [0.55, 2.42, -0.3]], 0.045);
 const label = new THREE.Mesh(new THREE.CircleGeometry(0.17, 32), new THREE.MeshBasicMaterial({ color: 0xffffff }));
 label.position.set(0, -0.02, 0.132);
 bag.add(label);
